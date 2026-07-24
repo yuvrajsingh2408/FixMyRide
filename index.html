@@ -21,9 +21,19 @@
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/service-worker.js')
-            .then(reg => console.log('Service Worker registered successfully.', reg.scope))
+          navigator.serviceWorker.register('/service-worker.js', { updateViaCache: 'none' })
+            .then(reg => {
+              reg.update();
+              console.log('Service Worker registered successfully.', reg.scope);
+            })
             .catch(err => console.error('Service Worker registration failed:', err));
+        });
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!refreshing) {
+            refreshing = true;
+            window.location.reload();
+          }
         });
       }
     </script>
