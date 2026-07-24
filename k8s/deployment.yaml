@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fmr-backend
+  namespace: fixmyride-prod
+  labels:
+    app: fmr-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fmr-backend
+  template:
+    metadata:
+      labels:
+        app: fmr-backend
+    spec:
+      containers:
+        - name: backend
+          image: fixmyride-backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - configMapRef:
+                name: fmr-config
+            - secretRef:
+                name: fmr-secret
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "500m"
+              memory: "1Gi"
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 5000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /live
+              port: 5000
+            initialDelaySeconds: 20
+            periodSeconds: 15
+          volumeMounts:
+            - mountPath: /usr/src/app/uploads
+              name: fmr-storage
+      volumes:
+        - name: fmr-storage
+          persistentVolumeClaim:
+            claimName: fmr-pvc

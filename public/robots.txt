@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /customer/
+Disallow: /mechanic/
+
+Sitemap: https://fixmyride.com/sitemap.xml
