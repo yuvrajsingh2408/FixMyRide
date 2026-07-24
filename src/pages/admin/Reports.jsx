@@ -121,7 +121,7 @@ const Reports = () => {
         <div className="space-y-4">
           <Card title="Available Templates" subtitle="Select document specifications">
             <div className="space-y-2">
-              {reportsList.map((item) => {
+              {(reportsList || []).map((item) => {
                 const isSelected = selectedReport === item.value;
                 return (
                   <button

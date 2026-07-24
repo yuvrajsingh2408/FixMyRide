@@ -131,7 +131,7 @@ const AiBusinessAnalytics = () => {
           </div>
 
           <div className="space-y-4">
-            {analytics.revenueForecast.map((f, idx) => (
+            {(analytics?.revenueForecast || []).map((f, idx) => (
               <div key={idx} className="space-y-1">
                 <div className="flex justify-between text-xs font-semibold">
                   <span className="text-secondary-600 font-bold">{f.month} (Forecast)</span>
@@ -156,7 +156,7 @@ const AiBusinessAnalytics = () => {
           </div>
 
           <div className="space-y-4">
-            {analytics.peakHours.map((hourData, idx) => (
+            {(analytics?.peakHours || []).map((hourData, idx) => (
               <div key={idx} className="flex justify-between items-center border-b border-secondary-50 pb-3">
                 <div>
                   <h4 className="text-xs font-bold text-secondary-800">{hourData.hour}</h4>
@@ -182,7 +182,7 @@ const AiBusinessAnalytics = () => {
           </div>
 
           <div className="space-y-4">
-            {analytics.cancellationReasons.map((reason, idx) => (
+            {(analytics?.cancellationReasons || []).map((reason, idx) => (
               <div key={idx} className="space-y-1">
                 <div className="flex justify-between text-xs font-semibold">
                   <span className="text-secondary-600">{reason.reason}</span>
@@ -207,7 +207,7 @@ const AiBusinessAnalytics = () => {
           </div>
 
           <div className="space-y-4">
-            {analytics.activeClusters.map((cluster, idx) => (
+            {(analytics?.activeClusters || []).map((cluster, idx) => (
               <div key={idx} className="flex justify-between items-center border-b border-secondary-50 pb-3">
                 <div>
                   <h4 className="text-xs font-bold text-secondary-800">{cluster.location}</h4>

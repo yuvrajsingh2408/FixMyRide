@@ -37,7 +37,7 @@ const Complaints = () => {
         />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
-          {complaints.map((cmp) => (
+          {(complaints || []).map((cmp) => (
             <div
               key={cmp.id}
               className="bg-white border border-secondary-200/60 rounded-3xl p-5 shadow-xs flex flex-col justify-between gap-5"

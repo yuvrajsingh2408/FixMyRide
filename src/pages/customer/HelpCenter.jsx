@@ -73,7 +73,7 @@ const HelpCenter = () => {
           {/* FAQs Accordion */}
           <Card title="Frequently Asked Questions" subtitle="Quick platform answers">
             <div className="space-y-3">
-              {faqs.map((faq, idx) => {
+              {(faqs || []).map((faq, idx) => {
                 const isOpen = idx === openFaqIdx;
                 return (
                   <div key={idx} className="border border-secondary-200/60 rounded-xl overflow-hidden bg-white">

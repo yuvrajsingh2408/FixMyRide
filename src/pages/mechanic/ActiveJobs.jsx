@@ -64,11 +64,11 @@ const ActiveJobs = () => {
         <p className="text-secondary-500 text-sm">Track dispatcher tickets currently accepted and adjust SLA tracking steps.</p>
       </div>
 
-      {activeJobs.length === 0 ? (
+      {(!activeJobs || activeJobs.length === 0) ? (
         <EmptyState
-          title="No Active Rescue Jobs"
-          description="You are currently not responding to any roadside callouts. Toggle availability or visit incoming request cards to accept a dispatch."
-          actionText="View Requests"
+          title="No Active Jobs Right Now"
+          description="You are currently not servicing any active breakdown requests. Stay online in Availability to accept incoming requests."
+          actionText="View Incoming Queue"
           onAction={() => navigate('/mechanic/requests')}
           icon={FaCarCrash}
         />
@@ -77,7 +77,7 @@ const ActiveJobs = () => {
           
           {/* Active Job Cards Lists (2/3 col) */}
           <div className="lg:col-span-2 space-y-5">
-            {activeJobs.map((job) => {
+            {(activeJobs || []).map((job) => {
               const nextStatus = getNextStatus(job.status);
               const statusIdx = statusChain.indexOf(job.status);
 
@@ -131,7 +131,7 @@ const ActiveJobs = () => {
                   <div className="py-2">
                     <p className="text-[10px] text-secondary-400 uppercase tracking-widest font-display mb-3">Progress Timeline</p>
                     <div className="grid grid-cols-5 gap-1.5 text-center text-[9px] font-bold">
-                      {statusChain.map((step, idx) => {
+                      {(statusChain || []).map((step, idx) => {
                         const isDone = idx <= statusIdx;
                         const isActive = idx === statusIdx;
                         return (

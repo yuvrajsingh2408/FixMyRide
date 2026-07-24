@@ -104,7 +104,7 @@ const About = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {values.map((v, idx) => {
+            {(values || []).map((v, idx) => {
               const Icon = v.icon;
               return (
                 <Card key={idx} className="p-4" hoverable>

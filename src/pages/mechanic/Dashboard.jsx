@@ -91,11 +91,11 @@ const Dashboard = () => {
         {/* Active and Today's Jobs (2/3 col) */}
         <div className="lg:col-span-2 space-y-6 text-left">
           <Card title="Active Jobs Tracker" subtitle="Ongoing roadside assists">
-            {activeJobs.length === 0 ? (
+            {(!activeJobs || activeJobs.length === 0) ? (
               <p className="text-xs text-secondary-400 font-semibold py-4 text-center">No active jobs in progress. Check the incoming request queue.</p>
             ) : (
               <div className="space-y-3">
-                {activeJobs.map((job) => (
+                {(activeJobs || []).map((job) => (
                   <div key={job.id} className="p-4 bg-secondary-50 border border-secondary-200/50 rounded-2xl flex items-center justify-between gap-4">
                     <div>
                       <p className="text-xs font-bold text-secondary-855">{job.customerName}</p>
@@ -116,7 +116,7 @@ const Dashboard = () => {
           {/* Upcoming scheduled appointments */}
           <Card title="Scheduled Prev-Services" subtitle="Upcoming maintenance jobs">
             <div className="space-y-3">
-              {upcomingJobs.map((job) => (
+              {(upcomingJobs || []).map((job) => (
                 <div key={job.id} className="p-4 bg-white border border-secondary-200/60 rounded-2xl flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     <div className="h-9 w-9 rounded-xl bg-secondary-100 flex items-center justify-center text-secondary-500 border border-secondary-200">

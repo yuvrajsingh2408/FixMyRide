@@ -32,12 +32,12 @@ const Reviews = () => {
       <div className="space-y-4 text-left">
         <h3 className="font-display font-black text-secondary-800 text-lg">Reviews Feedback Logs</h3>
         
-        {reviews.length === 0 ? (
+        {(!reviews || reviews.length === 0) ? (
           <p className="text-xs text-secondary-400 font-semibold py-4 text-center">No reviews submitted yet.</p>
         ) : (
           <div className="space-y-4">
-            {reviews.map((rev) => {
-              const initials = rev.name.split(' ').map(n => n[0]).join('');
+            {(reviews || []).map((rev) => {
+              const initials = (rev?.name || '').split(' ').map(n => n[0]).join('');
               const isReplying = activeReplyId === rev.id;
 
               return (

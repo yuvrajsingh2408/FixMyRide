@@ -94,7 +94,7 @@ const FAQ = () => {
         
         {/* Category Tabs */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
-          {categories.map((cat) => (
+          {(categories || []).map((cat) => (
             <button
               key={cat.id}
               onClick={() => {
@@ -114,8 +114,12 @@ const FAQ = () => {
 
         {/* Accordions */}
         <div className="space-y-4">
-          {filteredFaqs.length > 0 ? (
-            filteredFaqs.map((faq, idx) => {
+          {(!filteredFaqs || filteredFaqs.length === 0) ? (
+            <div className="text-center py-10 bg-white border border-secondary-200/60 rounded-2xl p-6">
+              <p className="text-secondary-400 text-sm">No questions match your search query. Try typing another keyword.</p>
+            </div>
+          ) : (
+            (filteredFaqs || []).map((faq, idx) => {
               const isOpen = activeIndex === idx;
               return (
                 <div
@@ -149,10 +153,6 @@ const FAQ = () => {
                 </div>
               );
             })
-          ) : (
-            <div className="text-center py-10 bg-white border border-secondary-200/60 rounded-2xl p-6">
-              <p className="text-secondary-400 text-sm">No questions match your search query. Try typing another keyword.</p>
-            </div>
           )}
         </div>
       </section>

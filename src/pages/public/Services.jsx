@@ -88,7 +88,7 @@ const Services = () => {
       {/* 2. Detailed Cards Grid */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {servicesList.map((srv, idx) => {
+          {(servicesList || []).map((srv, idx) => {
             const Icon = srv.icon;
             return (
               <Card
@@ -117,7 +117,7 @@ const Services = () => {
                   </div>
 
                   <ul className="space-y-2">
-                    {srv.features.map((feat, i) => (
+                    {(srv?.features || []).map((feat, i) => (
                       <li key={i} className="flex items-center gap-2 text-xs text-secondary-600">
                         <FaCheck className="text-emerald-500 shrink-0" size={10} />
                         <span>{feat}</span>

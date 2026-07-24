@@ -124,7 +124,7 @@ const Dashboard = () => {
           <div className="space-y-3">
             <h3 className="font-display font-black text-secondary-800 text-lg">Quick Actions</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {quickActions.map((act) => {
+              {(quickActions || []).map((act) => {
                 const Icon = act.icon;
                 return (
                   <Link

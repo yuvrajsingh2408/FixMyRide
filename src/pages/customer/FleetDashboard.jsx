@@ -302,14 +302,14 @@ const FleetDashboard = () => {
                 </tr>
               </thead>
               <tbody>
-                {vehicles.length === 0 ? (
+                {(!vehicles || vehicles.length === 0) ? (
                   <tr>
                     <td colSpan="6" className="text-center py-8 text-secondary-400 font-semibold">
                       No fleet vehicles registered yet.
                     </td>
                   </tr>
                 ) : (
-                  vehicles.map(v => (
+                  (vehicles || []).map(v => (
                     <tr key={v._id} className="border-b border-secondary-50 hover:bg-secondary-50/50 transition-colors">
                       <td className="py-4 pl-2 font-bold text-secondary-800">
                         {v.make} {v.model} <span className="font-semibold text-secondary-400">({v.year})</span>

@@ -111,7 +111,7 @@ const Dashboard = () => {
         <div className="space-y-6 text-left">
           <Card title="Security Action Logs" subtitle="Administrator audit trails">
             <div className="space-y-4 relative pl-3 border-l-2 border-secondary-100 font-semibold text-xs text-secondary-500">
-              {profile.logs.map((log, idx) => (
+              {(profile?.logs || []).map((log, idx) => (
                 <div key={idx} className="relative space-y-0.5 pb-2">
                   <div className="absolute -left-[17px] top-1.5 h-2 w-2 rounded-full bg-slate-900 ring-4 ring-white" />
                   <p className="text-secondary-750 font-bold leading-snug">{log.action}</p>

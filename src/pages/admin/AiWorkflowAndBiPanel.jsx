@@ -187,10 +187,10 @@ const AiWorkflowAndBiPanel = () => {
           <div className="space-y-3 max-h-[350px] overflow-y-auto pr-1">
             {loadingRecs ? (
               <p className="text-xs text-secondary-400">Computing ML scoring weights...</p>
-            ) : recommendations.length === 0 ? (
+            ) : (!recommendations || recommendations.length === 0) ? (
               <p className="text-xs text-secondary-400">No scoring profiles mapped.</p>
             ) : (
-              recommendations.map((rec, i) => (
+              (recommendations || []).map((rec, i) => (
                 <div key={i} className="border border-secondary-100 p-3 rounded-xl hover:border-orange-200 transition-colors space-y-2">
                   <div className="flex justify-between items-center">
                     <span className="font-bold text-xs text-secondary-800">{rec.mechanic.name}</span>
@@ -269,12 +269,12 @@ const AiWorkflowAndBiPanel = () => {
           <div className="space-y-3 max-h-[350px] overflow-y-auto pr-1">
             {loadingFraud ? (
               <p className="text-xs text-secondary-400">Scanning risk registers...</p>
-            ) : fraudAlerts.length === 0 ? (
+            ) : (!fraudAlerts || fraudAlerts.length === 0) ? (
               <p className="text-xs text-secondary-400 text-center py-6">
                 All records clean. Zero security alerts flagged.
               </p>
             ) : (
-              fraudAlerts.map((alert, i) => (
+              (fraudAlerts || []).map((alert, i) => (
                 <div key={i} className="border border-secondary-100 p-3 rounded-xl flex justify-between items-center">
                   <div className="space-y-1">
                     <span className="bg-red-50 text-red-600 text-[9px] font-black px-2 py-0.5 rounded-full uppercase">
@@ -365,32 +365,50 @@ const AiWorkflowAndBiPanel = () => {
           )}
         </div>
 
-        {/* 6. Document OCR Scanner */}
-        <div className="bg-white border border-secondary-200/60 p-6 rounded-2xl shadow-xs space-y-4">
-          <h3 className="font-black text-secondary-800 flex items-center gap-2">
-            <FaFileContract className="text-orange-500" />
-            <span>OCR Document Scanner</span>
-          </h3>
+      </div>
 
-          <div className="flex gap-2">
-            <select value={docType} onChange={e => setDocType(e.target.value)} className="flex-1 px-3 py-1.5 text-xs bg-secondary-50 border border-secondary-200 rounded-xl">
-              <option value="DrivingLicense">Driving License</option>
-              <option value="Insurance">Insurance Policies</option>
-              <option value="Registration">Vehicle Registration (RC)</option>
-            </select>
-            <button onClick={runOcrScan} disabled={scanning} className="px-4 py-1.5 bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer disabled:opacity-50">
-              {scanning ? 'Scanning...' : 'Scan Doc'}
-            </button>
+      {/* OCR and Document Processing */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        {/* Document Scanner */}
+        <div className="bg-white border border-secondary-200/60 p-6 rounded-2xl shadow-xs space-y-4">
+          <div className="flex justify-between items-center">
+            <h3 className="font-black text-secondary-800">OCR License & Document Scanner</h3>
+            <span className="text-[10px] font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded">Tesseract Vision</span>
           </div>
 
+          <form onSubmit={handleProcessOCR} className="space-y-4 text-xs">
+            <div>
+              <label className="font-bold text-secondary-400 block mb-1">Document Type</label>
+              <select value={ocrDocType} onChange={e => setOcrDocType(e.target.value)} className="w-full px-3 py-2 bg-secondary-50 border border-secondary-200 rounded-xl">
+                <option value="driver_license">Driver License</option>
+                <option value="vehicle_registration">Vehicle Registration Certificate (RC)</option>
+                <option value="insurance_policy">Insurance Policy Document</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="font-bold text-secondary-400 block mb-1">Document Image File</label>
+              <input type="file" accept="image/*" onChange={e => setOcrFile(e.target.files[0])} className="w-full px-3 py-2 bg-secondary-50 border border-secondary-200 rounded-xl text-secondary-500" />
+            </div>
+
+            <button type="submit" disabled={loadingOcr} className="w-full py-2.5 bg-orange-500 text-white font-bold rounded-xl hover:bg-orange-600 transition-colors disabled:opacity-50">
+              {loadingOcr ? 'Scanning Document Keys...' : 'Run Vision OCR Scan'}
+            </button>
+          </form>
+        </div>
+
+        {/* OCR Result output */}
+        <div className="bg-white border border-secondary-200/60 p-6 rounded-2xl shadow-xs space-y-4">
+          <h3 className="font-black text-secondary-800">Extracted Key-Value Attributes</h3>
           {ocrResult ? (
-            <div className="bg-secondary-50 p-4 rounded-xl space-y-2 text-xs">
-              <div className="flex justify-between items-center text-[10px] text-secondary-400">
-                <span>Confidence Match</span>
+            <div className="bg-secondary-50 p-4 rounded-xl border border-secondary-100 space-y-3 text-xs">
+              <div className="flex justify-between border-b border-secondary-200/50 pb-2">
+                <span className="font-bold text-secondary-600">Scan Confidence</span>
                 <span className="font-bold text-emerald-600">{ocrResult.confidenceScore}%</span>
               </div>
               <div className="space-y-1">
-                {Object.entries(ocrResult.extractedData).map(([key, val]) => (
+                {Object.entries(ocrResult?.extractedData || {}).map(([key, val]) => (
                   <div key={key} className="flex justify-between">
                     <span className="text-secondary-400 font-semibold">{key}:</span>
                     <span className="text-secondary-700 font-bold">{val}</span>
@@ -449,7 +467,7 @@ const AiWorkflowAndBiPanel = () => {
               <p className="font-bold text-secondary-800 capitalize">{workflowTrigger.replace('_', ' ')}</p>
               <p className="text-[10px] text-secondary-400">Source Event Dispatch Trigger</p>
             </div>
-            {workflowSteps.map((step, idx) => (
+            {(workflowSteps || []).map((step, idx) => (
               <div key={idx} className="relative">
                 <span className="absolute -left-[31px] bg-secondary-200 text-secondary-600 p-1.5 rounded-full text-[8px] font-black uppercase">
                   {idx + 1}

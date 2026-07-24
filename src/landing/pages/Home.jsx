@@ -177,12 +177,12 @@ const Home = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {testimonials.map((t, idx) => (
+          {(testimonials || []).map((t, idx) => (
             <div key={idx} className="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60 p-6 rounded-2xl shadow-xs space-y-4">
               <p className="text-xs text-slate-500 dark:text-slate-400 italic leading-relaxed font-medium">"{t.message}"</p>
               <div className="flex gap-3 items-center">
                 <span className="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center font-bold text-xs text-slate-600 uppercase">
-                  {t.name[0]}
+                  {(t.name || 'U')[0]}
                 </span>
                 <div>
                   <p className="font-bold text-xs text-slate-800 dark:text-white">{t.name}</p>
@@ -198,7 +198,7 @@ const Home = () => {
       <section className="max-w-3xl mx-auto px-4 sm:px-6 space-y-8">
         <h2 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight text-center">Frequently Asked Questions</h2>
         <div className="space-y-4">
-          {faqs.map((faq, idx) => (
+          {(faqs || []).map((faq, idx) => (
             <div key={idx} className="border border-slate-200/60 dark:border-slate-800/60 rounded-xl overflow-hidden">
               <button onClick={() => setFaqOpen(faqOpen === idx ? null : idx)} className="w-full px-5 py-4 text-left font-bold text-xs bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 flex justify-between items-center focus:outline-none">
                 <span>{faq.q}</span>

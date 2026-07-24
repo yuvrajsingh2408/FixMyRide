@@ -48,7 +48,7 @@ const IncomingRequests = () => {
           
           {/* Requests Lists (2/3 cols) */}
           <div className="md:col-span-2 space-y-4">
-            {incomingRequests.map((req) => (
+            {(incomingRequests || []).map((req) => (
               <div
                 key={req.id}
                 className="p-5 bg-white border border-secondary-200/60 rounded-3xl shadow-xs hover:shadow-md transition-all flex flex-col sm:flex-row justify-between gap-5 text-left"

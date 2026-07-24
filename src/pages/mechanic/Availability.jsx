@@ -56,7 +56,7 @@ const Availability = () => {
           {/* Service areas */}
           <Card title="Response Service Zones" subtitle="Checkbox areas where you accept dispatches">
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-1 font-semibold text-xs text-secondary-600">
-              {availableZones.map((zone) => {
+              {(availableZones || []).map((zone) => {
                 const checked = zones.includes(zone);
                 return (
                   <label key={zone} className="flex items-center gap-2 cursor-pointer hover:text-secondary-800">
@@ -76,7 +76,7 @@ const Availability = () => {
           {/* Supported vehicles */}
           <Card title="Supported Vehicles" subtitle="Select categories you are certified to rescue">
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-1 font-semibold text-xs text-secondary-600">
-              {vehicleModels.map((veh) => {
+              {(vehicleModels || []).map((veh) => {
                 const checked = vehicles.includes(veh);
                 return (
                   <label key={veh} className="flex items-center gap-2 cursor-pointer hover:text-secondary-800">

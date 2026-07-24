@@ -678,7 +678,7 @@ const Home = () => {
 
         {/* Accordion List */}
         <div className="space-y-4 text-left">
-          {faqs.map((faq, index) => {
+          {(faqs || []).map((faq, index) => {
             const isOpen = activeFaq === index;
             return (
               <div

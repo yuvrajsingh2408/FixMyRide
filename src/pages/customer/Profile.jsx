@@ -65,7 +65,7 @@ const Profile = () => {
 
       {/* Tabs Menu */}
       <div className="flex border-b border-secondary-200">
-        {tabs.map((tab) => {
+        {(tabs || []).map((tab) => {
           const Icon = tab.icon;
           const isSelected = activeTab === tab.id;
           return (

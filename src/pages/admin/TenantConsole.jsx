@@ -206,14 +206,14 @@ const TenantConsole = () => {
                 </tr>
               </thead>
               <tbody>
-                {tenants.length === 0 ? (
+                {(!tenants || tenants.length === 0) ? (
                   <tr>
                     <td colSpan="6" className="text-center py-8 text-secondary-400 font-semibold">
                       No SaaS client companies registered yet.
                     </td>
                   </tr>
                 ) : (
-                  tenants.map(t => (
+                  (tenants || []).map(t => (
                     <tr key={t._id} className="border-b border-secondary-50 hover:bg-secondary-50/50 transition-colors">
                       <td className="py-4 pl-2 font-bold text-secondary-800">
                         {t.name}
