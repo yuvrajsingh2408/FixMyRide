@@ -1,5 +1,5 @@
 {
-  "name": "roadside-vehicle-assistance---mechanic-booking-platform",
+  "name": "fixmyride",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -10,7 +10,9 @@
     "preview": "node node_modules/vite/bin/vite.js preview",
     "test": "node node_modules/vitest/vitest.mjs run",
     "test:watch": "node node_modules/vitest/vitest.mjs",
-    "test:e2e": "node node_modules/@playwright/test/cli.js test"
+    "test:e2e": "node node_modules/@playwright/test/cli.js test",
+    "deploy": "node node_modules/vercel/dist/index.js",
+    "deploy:prod": "node node_modules/vercel/dist/index.js --prod"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.1",
@@ -34,6 +36,7 @@
     "@vitejs/plugin-react": "^6.0.2",
     "jsdom": "^25.0.1",
     "oxlint": "^1.69.0",
+    "vercel": "^56.5.0",
     "vite": "^8.1.0",
     "vitest": "^2.1.8"
   }

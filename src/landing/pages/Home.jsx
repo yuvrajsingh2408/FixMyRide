@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { 
   FaBrain, FaRoute, FaShieldAlt, FaCarAlt, 
-  FaClock, FaMapMarkerAlt, FaUsers, FaArrowRight 
+  FaClock, FaMapMarkerAlt, FaUsers, FaArrowRight, FaCheckCircle 
 } from 'react-icons/fa';
 
 const Home = () => {
