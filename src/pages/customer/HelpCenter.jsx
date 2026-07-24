@@ -100,11 +100,11 @@ const HelpCenter = () => {
 
           {/* Ticket status logs */}
           <Card title="My Support Tickets" subtitle="Active complaints log">
-            {complaints.length === 0 ? (
+            {(!complaints || complaints.length === 0) ? (
               <p className="text-center text-xs text-secondary-400 py-4 font-semibold">No complaints raised yet.</p>
             ) : (
               <div className="divide-y divide-secondary-100/60 font-semibold text-xs text-secondary-500">
-                {complaints.map((t) => (
+                {(complaints || []).map((t) => (
                   <div key={t.id} className="py-3.5 flex flex-wrap justify-between items-center gap-3 text-left">
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-2">

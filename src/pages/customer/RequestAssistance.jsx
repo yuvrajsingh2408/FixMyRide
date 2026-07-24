@@ -129,7 +129,7 @@ const RequestAssistance = () => {
                     onChange={(e) => handleInputChange('vehicleId', e.target.value)}
                     className={`w-full rounded-xl py-2.5 px-4 bg-white border text-sm text-secondary-800 focus:outline-none focus-ring ${errors.vehicleId ? 'border-red-500' : 'border-secondary-200'}`}
                   >
-                    {vehicles.map((v) => (
+                    {(vehicles || []).map((v) => (
                       <option key={v.id} value={v.id}>
                         {v.brand} {v.model} ({v.registrationNumber})
                       </option>

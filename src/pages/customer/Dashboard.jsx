@@ -174,7 +174,7 @@ const Dashboard = () => {
           {/* Recent Activity timeline logs */}
           <Card title="Recent Activity" subtitle="Your portal timeline logs">
             <div className="space-y-4 relative pl-3 border-l-2 border-secondary-100">
-              {activities.slice(0, 4).map((act) => (
+              {(activities || []).slice(0, 4).map((act) => (
                 <div key={act.id} className="relative space-y-0.5 pb-2">
                   {/* Point bullet */}
                   <div className="absolute -left-[17px] top-1.5 h-2 w-2 rounded-full bg-primary-500 ring-4 ring-white" />

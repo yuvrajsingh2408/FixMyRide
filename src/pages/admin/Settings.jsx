@@ -130,7 +130,7 @@ const Settings = () => {
           {/* API keys lists UI */}
           <Card title="API Access Tokens" subtitle="Platform integrated developer keys">
             <div className="space-y-3">
-              {platformSettings.apiKeys.map((key) => (
+              {(platformSettings?.apiKeys || []).map((key) => (
                 <div
                   key={key.name}
                   className="p-4 bg-secondary-50 border border-secondary-200 rounded-2xl flex items-center justify-between gap-4 font-semibold text-xs text-secondary-500"

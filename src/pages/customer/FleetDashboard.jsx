@@ -187,10 +187,10 @@ const FleetDashboard = () => {
         <div className="bg-red-50/50 border border-red-200/80 p-5 rounded-2xl">
           <h4 className="text-sm font-bold text-red-800 flex items-center gap-2 mb-3">
             <FaExclamationTriangle className="text-red-500" />
-            <span>Active Fleet Action Warnings ({analytics.maintenanceAlerts.length + analytics.insuranceAlerts.length})</span>
+            <span>Active Fleet Action Warnings ({(analytics?.maintenanceAlerts?.length || 0) + (analytics?.insuranceAlerts?.length || 0)})</span>
           </h4>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            {analytics.maintenanceAlerts.map(alert => (
+            {(analytics?.maintenanceAlerts || []).map(alert => (
               <div key={alert._id} className="bg-white border border-red-100 p-3 rounded-xl flex justify-between items-center shadow-2xs">
                 <div>
                   <span className="font-bold text-secondary-800">{alert.vehicle}</span>
@@ -199,7 +199,7 @@ const FleetDashboard = () => {
                 <span className="font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded">Maintenance Due</span>
               </div>
             ))}
-            {analytics.insuranceAlerts.map(alert => (
+            {(analytics?.insuranceAlerts || []).map(alert => (
               <div key={alert._id} className="bg-white border border-red-100 p-3 rounded-xl flex justify-between items-center shadow-2xs">
                 <div>
                   <span className="font-bold text-secondary-800">{alert.vehicle}</span>
@@ -362,7 +362,7 @@ const FleetDashboard = () => {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
-              {predictions.map((p, idx) => {
+              {(predictions || []).map((p, idx) => {
                 const isCritical = p.riskScore > 65;
                 const isWarning = p.riskScore > 35 && p.riskScore <= 65;
                 

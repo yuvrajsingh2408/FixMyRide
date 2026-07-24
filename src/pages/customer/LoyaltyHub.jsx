@@ -227,14 +227,14 @@ const LoyaltyHub = () => {
               </tr>
             </thead>
             <tbody>
-              {loyalty.walletHistory.length === 0 ? (
+              {(!loyalty?.walletHistory || loyalty.walletHistory.length === 0) ? (
                 <tr>
                   <td colSpan="4" className="text-center py-8 text-secondary-400 font-semibold">
                     No transactions recorded yet.
                   </td>
                 </tr>
               ) : (
-                loyalty.walletHistory.map((t, idx) => (
+                (loyalty?.walletHistory || []).map((t, idx) => (
                   <tr key={idx} className="border-b border-secondary-50 hover:bg-secondary-50/50 transition-colors">
                     <td className="py-4 pl-2">
                       <span className={`px-2.5 py-0.5 rounded font-bold ${t.transactionType === 'Credit' ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-600'}`}>

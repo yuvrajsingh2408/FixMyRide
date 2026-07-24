@@ -207,7 +207,7 @@ const SuperAdminPortal = () => {
             <div className="space-y-2 mt-4">
               <label className="text-[10px] font-bold text-secondary-400 uppercase tracking-wider block">Currently Serviced Operational Cities</label>
               <div className="flex flex-wrap gap-2">
-                {settings.cities.map((city, idx) => (
+                {(settings?.cities || []).map((city, idx) => (
                   <span key={idx} className="px-3 py-1 bg-secondary-100 text-secondary-700 text-xs font-bold rounded-lg border border-secondary-200/50">
                     {city}
                   </span>
@@ -254,7 +254,7 @@ const SuperAdminPortal = () => {
             <div className="md:col-span-2 space-y-4">
               <h3 className="text-lg font-black text-secondary-800">Active Coupons</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {settings.coupons.map((coupon, idx) => (
+                {(settings?.coupons || []).map((coupon, idx) => (
                   <div key={idx} className="border border-dashed border-secondary-200 p-4 rounded-xl flex items-center justify-between">
                     <div>
                       <span className="font-bold text-orange-600 bg-orange-50 px-2.5 py-0.5 rounded text-xs">{coupon.code}</span>
@@ -285,12 +285,12 @@ const SuperAdminPortal = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {settings.roles.map((role, idx) => (
+                  {(settings?.roles || []).map((role, idx) => (
                     <tr key={idx} className="border-b border-secondary-50 hover:bg-secondary-50/50 transition-colors">
                       <td className="py-4 pl-2 font-bold text-secondary-800">{role.roleName}</td>
                       <td className="py-4">
                         <div className="flex flex-wrap gap-1.5">
-                          {role.permissions.map((perm, pidx) => (
+                          {(role?.permissions || []).map((perm, pidx) => (
                             <span key={pidx} className="px-2 py-0.5 bg-orange-50 text-orange-600 text-[10px] font-bold rounded">
                               {perm}
                             </span>
@@ -324,14 +324,14 @@ const SuperAdminPortal = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {auditLogs.length === 0 ? (
+                  {(!auditLogs || auditLogs.length === 0) ? (
                     <tr>
                       <td colSpan="5" className="text-center py-8 text-secondary-400 font-semibold">
                         No audit logs recorded.
                       </td>
                     </tr>
                   ) : (
-                    auditLogs.map((log, idx) => (
+                    (auditLogs || []).map((log, idx) => (
                       <tr key={idx} className="border-b border-secondary-50 hover:bg-secondary-50/50 transition-colors">
                         <td className="py-4 pl-2">
                           <span className={`px-2 py-0.5 rounded font-bold text-[10px] ${log.action.includes('ESCALATION') ? 'bg-red-50 text-red-600' : 'bg-secondary-100 text-secondary-700'}`}>

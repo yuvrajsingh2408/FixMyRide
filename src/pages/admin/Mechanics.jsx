@@ -191,7 +191,7 @@ const Mechanics = () => {
                 <div className="space-y-1 border-t border-secondary-50 pt-2.5">
                   <p className="text-[10px] text-secondary-400 uppercase tracking-widest font-display font-bold">Uploaded Documents</p>
                   <div className="space-y-1.5 pt-1">
-                    {selectedMechanic.documents.map((doc) => (
+                    {(selectedMechanic?.documents || []).map((doc) => (
                       <button
                         key={doc}
                         type="button"

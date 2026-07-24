@@ -44,7 +44,7 @@ const MyVehicles = () => {
       </div>
 
       {/* Grid List */}
-      {vehicles.length === 0 ? (
+      {(!vehicles || vehicles.length === 0) ? (
         <EmptyState
           title="Your Garage is Empty"
           description="You haven't registered any vehicles yet. Register a vehicle to make breakdown reporting lightning fast."
@@ -54,7 +54,7 @@ const MyVehicles = () => {
         />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {vehicles.map((v) => (
+          {(vehicles || []).map((v) => (
             <VehicleCard
               key={v.id}
               vehicle={v}

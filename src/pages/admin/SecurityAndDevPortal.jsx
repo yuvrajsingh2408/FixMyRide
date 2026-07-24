@@ -134,7 +134,7 @@ const SecurityAndDevPortal = () => {
           </form>
 
           <div className="space-y-3 pt-2">
-            {apiKeys.map((k, i) => (
+            {(apiKeys || []).map((k, i) => (
               <div key={i} className="border border-secondary-100 p-3 rounded-xl space-y-2 text-xs">
                 <div className="flex justify-between items-center">
                   <span className="font-bold text-secondary-800">{k.label}</span>
@@ -166,7 +166,7 @@ const SecurityAndDevPortal = () => {
           </div>
 
           <div className="space-y-3">
-            {backups.map((b, i) => (
+            {(backups || []).map((b, i) => (
               <div key={i} className="border border-secondary-100 p-3 rounded-xl space-y-2 text-xs">
                 <div className="flex justify-between items-center">
                   <span className="font-mono font-bold text-secondary-700">{b.backupId}</span>
@@ -205,7 +205,7 @@ const SecurityAndDevPortal = () => {
             <div className="space-y-4 text-xs">
               <div className="space-y-2">
                 <p className="font-bold text-secondary-400 uppercase tracking-wider text-[9px]">Active Session Devices</p>
-                {securityLogs.activeSessions.map((s, idx) => (
+                {(securityLogs?.activeSessions || []).map((s, idx) => (
                   <div key={idx} className="bg-secondary-50 p-2.5 rounded-lg flex justify-between">
                     <div>
                       <p className="font-bold text-secondary-800">{s.device}</p>
@@ -217,7 +217,7 @@ const SecurityAndDevPortal = () => {
 
               <div className="space-y-2 border-t border-secondary-50 pt-3">
                 <p className="font-bold text-red-500 uppercase tracking-wider text-[9px]">Blocked Intrusion Attempts</p>
-                {securityLogs.blockedThreats.map((t, idx) => (
+                {(securityLogs?.blockedThreats || []).map((t, idx) => (
                   <div key={idx} className="bg-red-50/50 p-2.5 rounded-lg border border-red-100 flex justify-between text-red-800">
                     <div>
                       <p className="font-bold">{t.reason}</p>
